@@ -1,0 +1,18 @@
+# Estado local de Obsidian: qué paneles tenías abiertos, el zoom del grafo.
+# Cambia cada vez que abrís la app y no le sirve a nadie más.
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# La configuración SÍ se versiona a propósito (app.json, daily-notes.json,
+# templates.json, core-plugins.json): así quien clone el vault lo abre con
+# la nota diaria y las plantillas ya configuradas.
+
+# Basura de Windows
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Si alguna vez se pegan capturas o PDF pesados, descomentar:
+# 99 Adjuntos/

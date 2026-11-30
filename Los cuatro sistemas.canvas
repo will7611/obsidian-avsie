@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"gaev","type":"group","x":-800,"y":420,"width":1140,"height":340,"color":"4","label":"AEVSIE  —  lo nuestro"},
+		{"id":"titulo","type":"text","text":"# Los cuatro sistemas\n\nQuien escribe en cada base, y por donde entra un pago.\nEn rojo lo que **no se toca**.","x":-780,"y":-560,"width":700,"height":150},
+		{"id":"sintesis","type":"text","text":"## app de Sintesis\n\nLa gente pone su carnet y paga.","x":-780,"y":-340,"width":280,"height":140,"color":"1"},
+		{"id":"gestorind","type":"text","text":"## Gestor independiente\n\nLa app original en produccion.\nSu copia del saldo esta **Bs 21.287.317** desviada.","x":-780,"y":-120,"width":280,"height":180,"color":"1"},
+		{"id":"bdben","type":"text","text":"## bd_beneficiarios\n\n12.017 viviendas.\nAca viven `aev_vinculo_credito`,\nsu historia y `aev_seguimiento`.","x":160,"y":-340,"width":320,"height":180,"color":"5"},
+		{"id":"bdcar","type":"text","text":"## local_sisdaca_pruebas_3\n\nLos creditos, planes y pagos.\nAca vive `cartera_proyecto_catalogo`.","x":160,"y":-60,"width":320,"height":180,"color":"5"},
+		{"id":"gb","type":"file","file":"02 Sistemas/Gestor de Beneficiarios.md","x":-770,"y":490,"width":330,"height":240},
+		{"id":"aev","type":"file","file":"02 Sistemas/AEVSIE.md","x":-410,"y":490,"width":330,"height":240},
+		{"id":"cartera","type":"file","file":"02 Sistemas/SISDACA Cartera.md","x":-50,"y":490,"width":330,"height":240},
+		{"id":"vinculo","type":"file","file":"04 Conceptos/Vinculo vivienda-credito.md","x":440,"y":420,"width":340,"height":240,"color":"4"},
+		{"id":"aporte","type":"text","text":"**Lo que no existia:** un lugar\ndonde una casa y su credito\nesten unidos.\n\n9.330 de 12.017 vinculadas.","x":440,"y":700,"width":340,"height":160,"color":"4"},
+		{"id":"api","type":"file","file":"02 Sistemas/API de cobros.md","x":-350,"y":-370,"width":300,"height":200,"color":"1"},
+		{"id":"ojo","type":"text","text":"> [!warning] La misma base\n> AEVSIE y el residual escriben\n> en `local_sisdaca_pruebas_3`.\n> Por eso ninguna tabla existente\n> se altera: solo se agregan.","x":580,"y":-70,"width":300,"height":250,"color":"1"},
+		{"id":"residual","type":"file","file":"02 Sistemas/SISDACA residual.md","x":-780,"y":120,"width":300,"height":200,"color":"1"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"sintesis","fromSide":"right","toNode":"api","toSide":"left","label":"pagos"},
+		{"id":"e2","fromNode":"api","fromSide":"right","toNode":"bdcar","toSide":"left","label":"escribe los pagos"},
+		{"id":"e3","fromNode":"gestorind","fromSide":"right","toNode":"api","toSide":"bottom","label":"consulta por C.I."},
+		{"id":"e4","fromNode":"gestorind","fromSide":"right","toNode":"bdben","toSide":"left","label":"lee y escribe"},
+		{"id":"e5","fromNode":"residual","fromSide":"right","toNode":"bdcar","toSide":"bottom","label":"pagina publica de pago"},
+		{"id":"e6","fromNode":"gb","fromSide":"right","toNode":"bdben","toSide":"bottom","label":"lee directo"},
+		{"id":"e7","fromNode":"cartera","fromSide":"right","toNode":"bdcar","toSide":"bottom","label":"lee directo"},
+		{"id":"e8","fromNode":"bdcar","fromSide":"right","toNode":"ojo","toSide":"left"},
+		{"id":"e9","fromNode":"vinculo","fromSide":"left","toNode":"gaev","toSide":"right","label":"lo une"}
+	]
+}
